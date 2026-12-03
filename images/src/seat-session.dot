@@ -1,0 +1,23 @@
+digraph seat {
+  graph [bgcolor=transparent, rankdir=TB, compound=true, nodesep=0.45, ranksep=0.7, pad=0.15,
+         fontname="Cantarell,Helvetica,Arial", fontsize=20, fontcolor="#e2e8f0"];
+  node  [shape=box, style="rounded,filled", fillcolor="#1e293b", color="#94a3b8", penwidth=1.3,
+         fontcolor="#e2e8f0", fontname="Cantarell,Helvetica,Arial", fontsize=20, margin="0.22,0.12"];
+  edge  [color="#cbd5e1", penwidth=1.6, fontcolor="#e2e8f0",
+         fontname="Cantarell,Helvetica,Arial", fontsize=18, arrowsize=0.8];
+
+  s1 [label="Session 2\nalice, Wayland\nACTIVE", fillcolor="#312e81", color="#a5b4fc", penwidth=2.6];
+  s2 [label="Session 5\nbob, Wayland\ninactive"];
+  s3 [label="Session 7\nalice, ssh\nno seat"];
+
+  subgraph cluster_seat {
+    label="seat0: one set of devices"; style="rounded,dashed"; color="#cbd5e1"; penwidth=1.6; fontcolor="#e2e8f0";
+    dev [label="Screen · GPU · keyboard · mouse"];
+  }
+
+  s1 -> dev [lhead=cluster_seat, penwidth=3, label=" owns the devices"];
+  s2 -> dev [lhead=cluster_seat, style=dashed, label=" paused"];
+  s3 -> nodev [style=invis];
+  nodev [label="no devices", style="rounded,dotted", color="#94a3b8", fontcolor="#cbd5e1"];
+  s3 -> nodev [style=dotted, label=" nothing to own"];
+}

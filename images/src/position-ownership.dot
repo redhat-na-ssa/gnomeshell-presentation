@@ -1,0 +1,21 @@
+digraph pos {
+  graph [bgcolor=transparent, rankdir=TB, nodesep=1.0, ranksep=0.4, pad=0.15,
+         fontname="Cantarell,Helvetica,Arial", fontsize=17, fontcolor="#e2e8f0"];
+  node  [shape=box, style="rounded,filled", fillcolor="#1e293b", color="#94a3b8", penwidth=1.3,
+         fontcolor="#e2e8f0", fontname="Cantarell,Helvetica,Arial", fontsize=16, margin="0.22,0.12"];
+  edge  [color="#cbd5e1", penwidth=1.6, fontcolor="#e2e8f0",
+         fontname="Cantarell,Helvetica,Arial", fontsize=15, arrowsize=0.8];
+
+  subgraph cluster_x11 {
+    label="X11: the client says where"; style="rounded,dashed"; color="#cbd5e1"; penwidth=1.6; fontcolor="#e2e8f0";
+    xc [label="Client"]; xs [label="X server"];
+    xc -> xs [label="move window\nto x, y"];
+  }
+  subgraph cluster_wl {
+    label="Wayland: the compositor decides where"; style="rounded"; color="#a5b4fc"; penwidth=2.2; fontcolor="#e2e8f0";
+    wc [label="Client"]; wm [label="Mutter", fillcolor="#312e81", color="#a5b4fc", penwidth=2];
+    wc -> wm [label="size and\nstate requests"];
+    wm -> wc [label="configure:\nwidth, height"];
+  }
+  xs -> wc [style=invis];
+}

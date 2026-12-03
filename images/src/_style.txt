@@ -1,0 +1,10 @@
+Palette used by all diagrams (dark deck):
+  node fill #1e293b, node border #475569, text #e2e8f0
+  edge #94a3b8, accent (cyan) #7dd3fc, accent (indigo) #a5b4fc, indigo fill #1e1b4b / #312e81
+Font: Cantarell, Helvetica, Arial
+
+Accessibility rules (the author is colour-blind):
+  - Contrast first: bright strokes and text on the dark background; never rely on hue alone.
+  - Group with labelled containment boxes; vary border style/thickness, not colour.
+  - Differentiate edge kinds by line style plus a text label.
+  - Check with: make check-contrast PAGES="..."  (grayscale + protan/deutan/tritan sheets in dist/cvd/)

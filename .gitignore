@@ -1,0 +1,26 @@
+# Python / venv
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Build output
+dist/
+node_modules/
+
+# Generated images (sources live in images/src)
+images/generated/
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local Claude Code settings and notes (contains local-only demo VM details)
+CLAUDE.md
+CLAUDE.local.md
+.claude/settings.local.json

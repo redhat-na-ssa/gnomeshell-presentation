@@ -1,0 +1,41 @@
+digraph shell {
+  graph [bgcolor=transparent, rankdir=TB, fontname="Cantarell,Helvetica,Arial", fontsize=16,
+         nodesep=0.4, ranksep=0.55, pad=0.2];
+  node  [shape=box, style="rounded,filled", fillcolor="#1e293b", color="#94a3b8", penwidth=1.3,
+         fontcolor="#e2e8f0", fontname="Cantarell,Helvetica,Arial", fontsize=16, margin="0.2,0.12"];
+  edge  [color="#cbd5e1", penwidth=1.6, fontcolor="#e2e8f0", fontname="Cantarell,Helvetica,Arial", fontsize=15, arrowsize=0.8];
+
+  subgraph cluster_clients {
+    label="Clients"; style="rounded,dashed"; color="#cbd5e1"; penwidth=1.6; fontcolor="#e2e8f0";
+    apps  [label="Wayland apps\n(GTK4, Qt, Firefox …)"];
+    xapps [label="X11 apps"];
+    xwl   [label="XWayland\n(rootless X server)"];
+    xapps -> xwl [label="X11"];
+  }
+
+  subgraph cluster_shell {
+    label="gnome-shell process"; style="rounded,filled"; fillcolor="#1e1b4b";
+    color="#7dd3fc"; penwidth=2; fontcolor="#7dd3fc";
+    ext     [label="Extensions\n(JavaScript)", fillcolor="#312e81", color="#a5b4fc", penwidth=2];
+    ui      [label="Shell UI\nGJS + St widgets"];
+    mutter  [label="Mutter (libmutter)\nWayland server · window manager · compositor"];
+    clutter [label="Clutter + Cogl\nscene graph · GL rendering"];
+    ext -> ui     [label="modify / extend"];
+    ui  -> mutter [label="runs as Mutter plugin"];
+    mutter -> clutter;
+  }
+
+  subgraph cluster_sys {
+    label="Kernel and system"; style="rounded,dashed"; color="#cbd5e1"; penwidth=1.6; fontcolor="#e2e8f0";
+    kms    [label="DRM/KMS\n(GPU, displays)"];
+    input  [label="libinput / evdev\n(keyboard, mouse, touch)"];
+    logind [label="systemd-logind\n(device access)"];
+  }
+
+  apps -> mutter [label="Wayland protocol"];
+  apps -> ui [style=dashed, label="D-Bus"];
+  xwl  -> mutter [label="Wayland protocol"];
+  clutter -> kms [label="page flip"];
+  mutter -> input  [dir=back, label="events"];
+  mutter -> logind [label="open devices"];
+}

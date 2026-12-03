@@ -1,0 +1,22 @@
+digraph stack {
+  graph [bgcolor=transparent, rankdir=TB, nodesep=0.3, ranksep=0.4, pad=0.15];
+  node  [shape=box, style="rounded,filled", fillcolor="#1e293b", color="#94a3b8", penwidth=1.3,
+         fontcolor="#e2e8f0", fontname="Cantarell,Helvetica,Arial", fontsize=16, margin="0.25,0.14", width=3.6];
+  edge  [dir=back, color="#cbd5e1", penwidth=1.6, fontcolor="#e2e8f0",
+         fontname="Cantarell,Helvetica,Arial", fontsize=15, arrowsize=0.8];
+
+  apps    [label="Applications\nGTK4 · Qt · Flatpak apps"];
+  shell   [label="GNOME Shell + Mutter\ncompositor · window manager · UI", fillcolor="#312e81", color="#a5b4fc", penwidth=2];
+  session [label="gnome-session · systemd --user\nthe user session"];
+  gdm     [label="GDM\nlogin screen · PAM"];
+  sys     [label="systemd · logind · D-Bus · polkit\nsystem services"];
+  kernel  [label="Linux kernel\nDRM/KMS · evdev · GPU drivers"];
+  fw      [label="Firmware · bootloader · initramfs"];
+
+  apps -> shell [label=" launches"];
+  shell -> session [label=" starts"];
+  session -> gdm [label=" starts"];
+  gdm -> sys [label=" starts"];
+  sys -> kernel [label=" boots"];
+  kernel -> fw [label=" loads"];
+}

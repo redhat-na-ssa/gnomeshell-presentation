@@ -1,0 +1,9 @@
+colwidth 440
+participant A = App (sandboxed or not)
+participant P = xdg-desktop-portal
+participant B = portal backend (GNOME)
+A -> P: FileChooser.OpenFile() over D-Bus
+P -> B: forward the request
+note B: Shell shows the dialog, user picks
+B --> P: chosen file
+P --> A: Response signal: only that file

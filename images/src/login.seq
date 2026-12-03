@@ -1,0 +1,14 @@
+colwidth 380
+participant G = GDM
+participant P = PAM
+participant L = systemd-logind
+participant S = user session
+G -> P: authenticate the user
+P --> G: success
+G -> P: open the session
+P -> L: pam_systemd: create session
+L --> P: session ID and runtime dir
+note L: starts user@UID (systemd --user)
+G -> S: start gnome-session as the user
+S -> L: Shell takes GPU and input
+note S: first frame on screen

@@ -1,0 +1,11 @@
+digraph wl {
+  graph [bgcolor=transparent, rankdir=TB, compound=true, nodesep=0.5, ranksep=0.5, pad=0.15, fontname="Cantarell,Helvetica,Arial", fontsize=20, fontcolor="#e2e8f0"];
+  node  [shape=box, style="rounded,filled", fillcolor="#1e293b", color="#94a3b8", penwidth=1.3, fontcolor="#e2e8f0", fontname="Cantarell,Helvetica,Arial", fontsize=20, margin="0.22,0.12"];
+  edge  [color="#cbd5e1", penwidth=1.6, fontcolor="#e2e8f0", fontname="Cantarell,Helvetica,Arial", fontsize=18, arrowsize=0.8];
+  apps [label="Wayland clients\nGTK4, Qt, Firefox …"];
+  comp [label="Compositor = display server\nMutter: window manager + compositor", fillcolor="#312e81", color="#a5b4fc", penwidth=2.4];
+  hw   [label="GPU and input devices"];
+  apps -> comp [label=" buffers, requests"];
+  comp -> apps [label=" events, configure", constraint=false];
+  comp -> hw   [label=" KMS, libinput"];
+}

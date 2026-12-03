@@ -1,0 +1,5 @@
+# Tooling for generating diagrams/images used by the slides
+graphviz>=0.20      # Python bindings; also needs the `dot` binary (dnf install graphviz)
+cairosvg>=2.7       # SVG -> PNG rendering
+pillow>=10.0
+numpy>=1.26

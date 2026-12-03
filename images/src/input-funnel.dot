@@ -1,0 +1,22 @@
+digraph funnel {
+  graph [bgcolor=transparent, rankdir=LR, compound=true, nodesep=0.25, ranksep=0.9, pad=0.15,
+         fontname="Cantarell,Helvetica,Arial", fontsize=20, fontcolor="#e2e8f0"];
+  node  [shape=box, style="rounded,filled", fillcolor="#1e293b", color="#94a3b8", penwidth=1.3,
+         fontcolor="#e2e8f0", fontname="Cantarell,Helvetica,Arial", fontsize=20, margin="0.25,0.14"];
+  edge  [color="#cbd5e1", penwidth=1.6, fontcolor="#e2e8f0",
+         fontname="Cantarell,Helvetica,Arial", fontsize=18, arrowsize=0.8];
+
+  subgraph cluster_dev {
+    label="Physical devices"; style="rounded,dashed"; color="#cbd5e1"; penwidth=1.6; fontcolor="#e2e8f0";
+    m1 [label="Mouse"]; m2 [label="Touchpad"]; k1 [label="Keyboard"]; k2 [label="Touchscreen"];
+    {rank=same; m1; m2; k1; k2}
+    m1 -> m2 -> k1 -> k2 [style=invis];
+  }
+  li  [label="evdev + libinput\n\nONE ENTRY PER DEVICE\n(a list)"];
+  mut [label="Mutter\n\nMERGES THEM\nINTO ONE SEAT", fillcolor="#312e81", color="#a5b4fc", penwidth=2.6];
+  seat [label="wl_seat\n\none pointer\none keyboard\none touch", color="#cbd5e1", penwidth=2];
+  app [label="Application\n\nsees no device list"];
+
+  m1 -> li; m2 -> li; k1 -> li; k2 -> li;
+  li -> mut -> seat -> app;
+}

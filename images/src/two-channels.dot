@@ -1,0 +1,17 @@
+digraph channels {
+  graph [bgcolor=transparent, rankdir=LR, nodesep=0.5, ranksep=2.2, pad=0.15,
+         fontname="Cantarell,Helvetica,Arial", fontsize=20, fontcolor="#e2e8f0"];
+  node  [shape=box, style="rounded,filled", fillcolor="#1e293b", color="#94a3b8", penwidth=1.3,
+         fontcolor="#e2e8f0", fontname="Cantarell,Helvetica,Arial", fontsize=20, margin="0.25,0.14"];
+  edge  [color="#cbd5e1", penwidth=1.6, fontcolor="#e2e8f0",
+         fontname="Cantarell,Helvetica,Arial", fontsize=18, arrowsize=0.8];
+
+  app   [label="Your application"];
+  mut   [label="Mutter\nWayland server", fillcolor="#312e81", color="#a5b4fc", penwidth=2.4];
+  sess  [label="Session services\nGNOME Shell · portals · dconf"];
+  sys   [label="System services\nlogind · polkit · NetworkManager"];
+
+  app -> mut  [penwidth=3.2, label=" Wayland socket\n windows, pixels, input"];
+  app -> sess [style=dashed, label=" D-Bus session bus\n requests for services"];
+  app -> sys  [style=dotted, penwidth=2.4, label=" D-Bus system bus\n privileged operations"];
+}

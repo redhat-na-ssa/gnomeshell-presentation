@@ -1,0 +1,13 @@
+participant C = GTK4 app (client)
+participant M = Mutter (compositor)
+C -> M: wl_display.get_registry
+M --> C: registry.global: wl_compositor, xdg_wm_base, wl_seat …
+C -> M: create_surface, get_xdg_surface, get_toplevel
+C -> M: set_title, set_app_id
+C -> M: wl_surface.commit (no buffer yet)
+note M: chooses size and position
+M --> C: xdg_toplevel.configure(size, states)
+M --> C: xdg_surface.configure(serial)
+C -> M: ack_configure(serial)
+C -> M: attach buffer + commit
+M --> C: window mapped; frame callbacks begin

@@ -1,0 +1,15 @@
+digraph x11 {
+  graph [bgcolor=transparent, rankdir=TB, compound=true, nodesep=0.5, ranksep=0.5, pad=0.15, fontname="Cantarell,Helvetica,Arial", fontsize=20, fontcolor="#e2e8f0"];
+  node  [shape=box, style="rounded,filled", fillcolor="#1e293b", color="#94a3b8", penwidth=1.3, fontcolor="#e2e8f0", fontname="Cantarell,Helvetica,Arial", fontsize=20, margin="0.22,0.12"];
+  edge  [color="#cbd5e1", penwidth=1.6, fontcolor="#e2e8f0", fontname="Cantarell,Helvetica,Arial", fontsize=18, arrowsize=0.8];
+  apps [label="X11 clients\nFirefox, xterm …"];
+  wm   [label="Window manager"];
+  comp [label="Compositor\n(added later)"];
+  xs   [label="X server\nowns display and input", fillcolor="#312e81", color="#a5b4fc", penwidth=2.4];
+  hw   [label="GPU and input devices"];
+  {rank=same; apps; wm; comp}
+  apps -> xs [label=" draw"];
+  wm   -> xs [label=" place"];
+  comp -> xs [label=" blend"];
+  xs -> hw   [label=" drivers"];
+}

@@ -1,0 +1,18 @@
+digraph a2d {
+  graph [bgcolor=transparent, rankdir=TB, nodesep=0.35, ranksep=0.4, pad=0.15];
+  node  [shape=box, style="rounded,filled", fillcolor="#1e293b", color="#94a3b8", penwidth=1.3,
+         fontcolor="#e2e8f0", fontname="Cantarell,Helvetica,Arial", fontsize=16, margin="0.22,0.12"];
+  edge  [color="#cbd5e1", penwidth=1.6, fontcolor="#e2e8f0",
+         fontname="Cantarell,Helvetica,Arial", fontsize=15, arrowsize=0.8];
+
+  app   [label="Python app\nGtk.Application"];
+  gapp  [label="GApplication\nregisters the app ID on the session bus"];
+  gdk   [label="GDK\npicks the Wayland backend"];
+  gsk   [label="GSK renderer\ndraws the widgets with OpenGL/Vulkan"];
+  wl    [label="libwayland-client\n$XDG_RUNTIME_DIR/wayland-0"];
+  mut   [label="Mutter", fillcolor="#312e81", color="#a5b4fc", penwidth=2];
+
+  app -> gapp -> gdk -> wl -> mut;
+  gdk -> gsk [style=dashed, label=" frames"];
+  gsk -> wl  [style=dashed, label=" buffers"];
+}

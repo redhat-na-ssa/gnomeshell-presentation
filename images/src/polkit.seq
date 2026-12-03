@@ -1,0 +1,13 @@
+colwidth 380
+participant A = Application
+participant S = Service (e.g. logind)
+participant P = polkitd
+participant G = Agent (GNOME Shell)
+A -> S: Reboot() over D-Bus
+S -> P: CheckAuthorization(caller)
+P -> G: BeginAuthentication
+note G: dialog, PAM checks the password
+G --> P: success
+P --> S: authorized
+note S: the service, as root, does the reboot
+S --> A: reply: request accepted

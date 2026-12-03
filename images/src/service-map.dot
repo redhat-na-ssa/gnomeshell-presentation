@@ -1,0 +1,45 @@
+digraph services {
+  graph [bgcolor=transparent, rankdir=TB, compound=true, nodesep=0.5, ranksep=0.3, pad=0.15,
+         fontname="Cantarell,Helvetica,Arial", fontsize=22, fontcolor="#e2e8f0"];
+  node  [shape=box, style="rounded,filled", fillcolor="#1e293b", color="#94a3b8", penwidth=1.3,
+         fontcolor="#e2e8f0", fontname="Cantarell,Helvetica,Arial", fontsize=22, margin="0.2,0.12"];
+  edge  [color="#cbd5e1", penwidth=1.6, fontcolor="#e2e8f0",
+         fontname="Cantarell,Helvetica,Arial", fontsize=20, arrowsize=0.8];
+
+  session [label="gnome-session\nsystemd --user"];
+  shell   [label="GNOME Shell + Mutter", fillcolor="#312e81", color="#a5b4fc", penwidth=2.2];
+  apps    [label="Applications"];
+
+  subgraph cluster_settings {
+    label="Settings and policy"; style="rounded,dashed"; color="#cbd5e1"; penwidth=1.6; fontcolor="#e2e8f0";
+    dconf [label="dconf\nGSettings store"];
+    gsd   [label="gnome-settings-daemon\npower · keyboard · color …"];
+  }
+  subgraph cluster_media {
+    label="Audio and video"; style="rounded,dashed"; color="#cbd5e1"; penwidth=1.6; fontcolor="#e2e8f0";
+    pw [label="PipeWire"];
+    wp [label="WirePlumber\nrouting policy"];
+  }
+  subgraph cluster_data {
+    label="Files, data and secrets"; style="rounded,dashed"; color="#cbd5e1"; penwidth=1.6; fontcolor="#e2e8f0";
+    ls  [label="localsearch\nindexer"];
+    gv  [label="GVfs\nvirtual files"];
+    eds [label="Evolution Data Server\ncalendar · contacts"];
+    sec [label="Secret Service\ngnome-keyring or oo7"];
+  }
+
+  /* stack the services inside each group */
+  dconf -> gsd [style=invis];
+  pw -> wp [style=invis];
+  ls -> gv -> eds -> sec [style=invis];
+
+  session -> shell [minlen=3, label=" starts"];
+  session -> dconf [lhead=cluster_settings, minlen=3, label=" starts"];
+  session -> pw    [lhead=cluster_media, minlen=3, label=" starts"];
+  session -> ls    [lhead=cluster_data, minlen=3, label=" starts"];
+
+  /* applications sit below the groups and use them */
+  gsd -> apps [ltail=cluster_settings, minlen=3, dir=back, style=dashed, label=" uses"];
+  wp  -> apps [ltail=cluster_media, minlen=3, dir=back, style=dashed, label=" uses"];
+  sec -> apps [ltail=cluster_data, minlen=3, dir=back, style=dashed, label=" uses"];
+}

@@ -1,0 +1,16 @@
+digraph frame {
+  graph [bgcolor=transparent, rankdir=TB, nodesep=0.4, ranksep=0.45, pad=0.15];
+  node  [shape=box, style="rounded,filled", fillcolor="#1e293b", color="#94a3b8", penwidth=1.3,
+         fontcolor="#e2e8f0", fontname="Cantarell,Helvetica,Arial", fontsize=14, margin="0.2,0.12"];
+  edge  [color="#cbd5e1", penwidth=1.6, fontcolor="#e2e8f0", fontname="Cantarell,Helvetica,Arial", fontsize=11, arrowsize=0.8];
+
+  buf    [label="Client buffer\n(dmabuf or shm)"];
+  commit [label="wl_surface.commit"];
+  scene  [label="Mutter scene\nwindows + Shell UI on one stage", fillcolor="#312e81", color="#a5b4fc", penwidth=2];
+  render [label="Cogl / OpenGL (EGL)\ncomposite the frame"];
+  flip   [label="KMS atomic page flip\npaced by the frame clock"];
+  screen [label="Display", color="#7dd3fc", fontcolor="#7dd3fc"];
+
+  buf -> commit -> scene -> render -> flip -> screen;
+  buf -> flip [style=dashed, constraint=false, label="direct scanout\n(e.g. fullscreen)"];
+}

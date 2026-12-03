@@ -1,0 +1,9 @@
+colwidth 380
+participant P = plymouthd
+participant G = GDM
+participant U = greeter (Shell)
+G -> P: prepare for transition
+G -> U: start the greeter
+note U: draws its first frame
+G -> P: quit, keep the splash
+P --> G: screen handed over

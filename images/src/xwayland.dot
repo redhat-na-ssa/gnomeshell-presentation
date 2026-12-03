@@ -1,0 +1,13 @@
+digraph xw {
+  graph [bgcolor=transparent, rankdir=TB, compound=true, nodesep=0.5, ranksep=0.5, pad=0.15, fontname="Cantarell,Helvetica,Arial", fontsize=20, fontcolor="#e2e8f0"];
+  node  [shape=box, style="rounded,filled", fillcolor="#1e293b", color="#94a3b8", penwidth=1.3, fontcolor="#e2e8f0", fontname="Cantarell,Helvetica,Arial", fontsize=20, margin="0.22,0.12"];
+  edge  [color="#cbd5e1", penwidth=1.6, fontcolor="#e2e8f0", fontname="Cantarell,Helvetica,Arial", fontsize=18, arrowsize=0.8];
+  x11  [label="X11 apps\nlegacy, Motif …"];
+  xwl  [label="Xwayland\nX server, rootless"];
+  wl   [label="Wayland apps"];
+  mut  [label="Mutter", fillcolor="#312e81", color="#a5b4fc", penwidth=2.4];
+  x11 -> xwl [label=" X11 protocol"];
+  xwl -> mut [label=" Wayland client"];
+  wl  -> mut [label=" Wayland"];
+  mut -> xwl [style=dashed, constraint=false, label=" acts as X11\n window manager"];
+}

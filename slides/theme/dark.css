@@ -1,0 +1,65 @@
+/* @theme dark */
+@import 'default';
+
+section {
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: 'Cantarell', 'Helvetica Neue', sans-serif;
+  font-size: 28px;
+}
+h1, h2 { color: #7dd3fc; }
+a { color: #a5b4fc; }
+code { background: #1e293b; color: #fbbf24; }
+strong { color: #f9a8d4; }
+section.lead { text-align: center; justify-content: center; }
+
+/* Contents grid on the master slide */
+section.toc ol { text-align: left; columns: 2; column-gap: 2em; font-size: 0.8em; margin: 0.6em auto 0; width: 85%; }
+section footer a { color: #94a3b8; text-decoration: none; }
+
+/* Section dividers */
+section.divider {
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+  justify-content: center;
+}
+section.divider h1 { font-size: 2.2em; color: #a5b4fc; }
+section.divider h3 { color: #94a3b8; font-weight: normal; }
+
+/* Full-width diagram slides */
+section.diagram { text-align: center; }
+section.diagram h1 { text-align: left; }
+section.diagram img { display: block; margin: 0 auto; }
+
+/* Presentation of lists with numbers */
+section ol li::marker { color: #7dd3fc; }
+
+/* Marp's default theme paints inline images white; our diagrams are transparent */
+section img { background: transparent; }
+
+/* Code blocks: dark box, bright text. Token styles differ by weight and
+   lightness, not by hue, so they stay readable for colour-blind viewers. */
+section pre {
+  background: #020617;
+  border: 2px solid #94a3b8;
+  border-radius: 8px;
+}
+section pre code { background: none; color: #f1f5f9; font-size: 0.78em; }
+section pre code span { color: #f1f5f9; }
+section pre code .hljs-keyword,
+section pre code .hljs-built_in,
+section pre code .hljs-literal { color: #7dd3fc; font-weight: bold; }
+section pre code .hljs-title,
+section pre code .hljs-function { color: #ffffff; font-weight: bold; }
+section pre code .hljs-string { color: #fde68a; }
+section pre code .hljs-comment { color: #cbd5e1; font-style: italic; }
+
+/* Tables: bright text, strong borders, no reliance on colour */
+section table { border-collapse: collapse; font-size: 0.78em; margin: 0.4em auto; }
+section table th, section table td { border: 2px solid #94a3b8; padding: 0.25em 0.8em; color: #f1f5f9; background: transparent; }
+section table thead th { background: #1e293b; color: #ffffff; text-align: left; }
+section table tbody tr:nth-child(2n) td { background: #111c33; }
+
+/* Beat the default theme's row striping (it paints rows white) */
+section table tr { background: transparent !important; }
+section table tbody tr td { background: #0f172a !important; color: #f1f5f9 !important; }
+section table tbody tr:nth-child(2n) td { background: #1a2742 !important; }

@@ -1,0 +1,13 @@
+{
+  "name": "gnome-desktop-presentation",
+  "private": true,
+  "description": "MARP presentation on GNOME Shell architecture on RHEL",
+  "scripts": {
+    "build:html": "marp --no-stdin slides/presentation.md --theme slides/theme/dark.css --allow-local-files -o dist/index.html",
+    "build:pdf": "marp --no-stdin slides/presentation.md --theme slides/theme/dark.css --allow-local-files --pdf -o dist/presentation.pdf",
+    "serve": "marp -s slides --theme slides/theme/dark.css --allow-local-files"
+  },
+  "devDependencies": {
+    "@marp-team/marp-cli": "^4.0.0"
+  }
+}
