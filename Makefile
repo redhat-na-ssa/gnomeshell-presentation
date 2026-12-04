@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 
-.PHONY: renumber setup images html pdf png serve check check-contrast clean
+.PHONY: pages renumber setup images html pdf png serve check check-contrast clean
 
 setup:
 	python3 -m venv .venv
@@ -35,3 +35,11 @@ check-contrast: png
 
 renumber:
 	$(PY) scripts/renumber_links.py
+
+# Self-contained site for GitHub Pages (Settings -> Pages -> main branch, /docs folder)
+pages: images
+	rm -rf docs && mkdir -p docs/images/generated
+	timeout 120 marp --no-stdin slides/presentation.md --theme slides/theme/dark.css --allow-local-files -o docs/index.html
+	cp images/generated/*.svg docs/images/generated/
+	sed -i 's#\.\./images/generated/#images/generated/#g' docs/index.html
+	touch docs/.nojekyll

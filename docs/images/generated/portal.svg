@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="48 0 1344 396" font-family="Cantarell, Helvetica, Arial, sans-serif" font-size="22">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#cbd5e1"/></marker></defs>
+<line x1="280" y1="52" x2="280" y2="386" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 6"/>
+<rect x="120.5" y="6" width="319.0" height="46" rx="10" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.6"/>
+<text x="280" y="36" text-anchor="middle" fill="#e2e8f0">App (sandboxed or not)</text>
+<line x1="720" y1="52" x2="720" y2="386" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 6"/>
+<rect x="585.5" y="6" width="269.0" height="46" rx="10" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.6"/>
+<text x="720" y="36" text-anchor="middle" fill="#e2e8f0">xdg-desktop-portal</text>
+<line x1="1160" y1="52" x2="1160" y2="386" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 6"/>
+<rect x="1000.5" y="6" width="319.0" height="46" rx="10" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.6"/>
+<text x="1160" y="36" text-anchor="middle" fill="#e2e8f0">portal backend (GNOME)</text>
+<line x1="280" y1="113" x2="720" y2="113" stroke="#cbd5e1" stroke-width="2" marker-end="url(#a)"/>
+<text x="500.0" y="97" text-anchor="middle" fill="#e2e8f0">FileChooser.OpenFile() over D-Bus</text>
+<line x1="720" y1="171" x2="1160" y2="171" stroke="#cbd5e1" stroke-width="2" marker-end="url(#a)"/>
+<text x="940.0" y="155" text-anchor="middle" fill="#e2e8f0">forward the request</text>
+<rect x="947.8" y="197" width="424.4" height="46" rx="10" fill="#312e81" stroke="#a5b4fc" stroke-width="2.4"/>
+<text x="1160" y="229" text-anchor="middle" fill="#e2e8f0">Shell shows the dialog, user picks</text>
+<line x1="1160" y1="287" x2="720" y2="287" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#a)"/>
+<text x="940.0" y="271" text-anchor="middle" fill="#e2e8f0">chosen file</text>
+<line x1="720" y1="345" x2="280" y2="345" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#a)"/>
+<text x="500.0" y="329" text-anchor="middle" fill="#e2e8f0">Response signal: only that file</text>
+</svg>

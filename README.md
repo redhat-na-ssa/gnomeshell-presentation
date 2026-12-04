@@ -34,3 +34,17 @@ make serve     # live preview
 
 - Diagrams: add a `.dot` file in `images/src/`, reference `../images/generated/<name>.svg`.
 - Keep slides to one headline and ≤ 8 bullets.
+
+## Publishing (GitHub Pages)
+
+`make pages` builds a self-contained site into `docs/` (the page, its images and a
+`.nojekyll` marker). `docs/` is generated but committed, because Pages serves it from the
+repository.
+
+1. `make pages`, then commit `docs/`.
+2. In the GitHub repository: Settings, Pages, Source "Deploy from a branch", branch `main`,
+   folder `/docs`.
+3. Re-run `make pages` and commit again whenever the slides change.
+
+Speaker notes are embedded in the published page (press `p` for the presenter view), so
+anything written in a `<!-- ... -->` note is public.
