@@ -16,7 +16,8 @@ illustrating how components relate.
 | `images/src/` | Diagram sources (Graphviz `.dot`) |
 | `images/generated/` | Rendered diagrams (git-ignored) |
 | `scripts/` | Python tooling that builds images |
-| `dist/` | Built HTML/PDF (git-ignored) |
+| `dist/` | Built HTML/PDF and Pages site (git-ignored) |
+| `.github/workflows/pages.yml` | Builds and deploys the site on push to `main` |
 | `.venv/` | Python virtualenv (git-ignored) |
 
 ## Setup
@@ -37,14 +38,14 @@ make serve     # live preview
 
 ## Publishing (GitHub Pages)
 
-`make pages` builds a self-contained site into `docs/` (the page, its images and a
-`.nojekyll` marker). `docs/` is generated but committed, because Pages serves it from the
-repository.
+Publishing is automatic: every push to `main` runs `.github/workflows/pages.yml`, which
+installs Graphviz, the Python tooling and marp-cli, runs `make pages` and `make check`,
+and deploys the result. Nothing generated is committed. You can also start the workflow by
+hand from the Actions tab (or `gh workflow run pages.yml`).
 
-1. `make pages`, then commit `docs/`.
-2. In the GitHub repository: Settings, Pages, Source "Deploy from a branch", branch `main`,
-   folder `/docs`.
-3. Re-run `make pages` and commit again whenever the slides change.
+- Repository setting: Settings, Pages, Source "GitHub Actions".
+- `make pages` builds the same site into `dist/site/` if you want to preview it locally.
+- Follow a run with `gh run watch`.
 
 Speaker notes are embedded in the published page (press `p` for the presenter view), so
 anything written in a `<!-- ... -->` note is public.

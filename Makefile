@@ -1,4 +1,6 @@
 PY := .venv/bin/python
+MARP := npx --no-install marp
+SITE := dist/site
 
 .PHONY: pages renumber setup images html pdf png serve check check-contrast clean
 
@@ -26,7 +28,7 @@ check:
 	$(PY) scripts/check_links.py
 
 png: images
-	timeout 120 marp --no-stdin slides/presentation.md --theme slides/theme/dark.css --allow-local-files --images png -o dist/png/s.png
+	timeout 120 $(MARP) --no-stdin slides/presentation.md --theme slides/theme/dark.css --allow-local-files --images png -o dist/png/s.png
 
 # Colour-blindness check: make check-contrast PAGES="29 30"
 PAGES ?= 29 30
@@ -36,10 +38,10 @@ check-contrast: png
 renumber:
 	$(PY) scripts/renumber_links.py
 
-# Self-contained site for GitHub Pages (Settings -> Pages -> main branch, /docs folder)
+# Self-contained site for GitHub Pages. CI (.github/workflows/pages.yml) runs this on
+# every push to main and deploys $(SITE); run it locally only to preview the result.
 pages: images
-	rm -rf docs && mkdir -p docs/images/generated
-	timeout 120 marp --no-stdin slides/presentation.md --theme slides/theme/dark.css --allow-local-files -o docs/index.html
-	cp images/generated/*.svg docs/images/generated/
-	sed -i 's#\.\./images/generated/#images/generated/#g' docs/index.html
-	touch docs/.nojekyll
+	rm -rf $(SITE) && mkdir -p $(SITE)/images/generated
+	timeout 120 $(MARP) --no-stdin slides/presentation.md --theme slides/theme/dark.css --allow-local-files -o $(SITE)/index.html
+	cp images/generated/*.svg $(SITE)/images/generated/
+	sed -i 's#\.\./images/generated/#images/generated/#g' $(SITE)/index.html
